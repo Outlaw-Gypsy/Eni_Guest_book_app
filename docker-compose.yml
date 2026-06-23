@@ -1,0 +1,26 @@
+services:
+  web:
+    build: .
+    image: guestbook-app:v1
+    container_name: guestbook-web
+    ports:
+      - "5001:5000"
+    depends_on:
+      - redis
+    networks:
+      - guestbook-network
+
+  redis:
+    image: redis:alpine
+    container_name: guestbook-redis
+    volumes:
+      - redis-data:/data
+    networks:
+      - guestbook-network
+
+networks:
+  guestbook-network:
+    driver: bridge
+
+volumes:
+  redis-data:
